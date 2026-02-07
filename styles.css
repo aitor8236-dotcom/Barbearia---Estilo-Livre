@@ -1,0 +1,455 @@
+/* ========================================
+   ESTILO LIVRE - CUSTOM STYLES
+   ======================================== */
+
+/* Importar fontes do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Variáveis de cores personalizadas */
+:root {
+    --primary-color: #ffc107;
+    --secondary-color: #212529;
+    --accent-color: #f8f9fa;
+    --text-dark: #212529;
+    --text-light: #6c757d;
+}
+
+/* Reset e estilos globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ========================================
+   NAVBAR
+   ======================================== */
+
+.navbar {
+    transition: all 0.3s ease;
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.nav-link {
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 60%;
+}
+
+.nav-link.active {
+    color: var(--primary-color) !important;
+}
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+
+.hero-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,165.3C1248,171,1344,149,1392,138.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+    background-size: cover;
+    background-position: bottom;
+    opacity: 0.5;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-image-placeholder,
+.about-image-placeholder {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #ffeb3b 100%);
+    border-radius: 20px;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.hero-image-placeholder:hover,
+.about-image-placeholder:hover {
+    transform: translateY(-10px);
+}
+
+.hero-image-placeholder i,
+.about-image-placeholder i {
+    font-size: 120px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Imagens reais */
+.hero-image,
+.about-image {
+    border-radius: 20px;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    max-height: 500px;
+    transition: transform 0.3s ease;
+}
+
+.hero-image:hover,
+.about-image:hover {
+    transform: scale(1.05);
+}
+
+.btn-warning {
+    background-color: var(--primary-color);
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+}
+
+.btn-warning:hover {
+    background-color: #ffb300;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.4);
+}
+
+/* ========================================
+   SOBRE NÓS
+   ======================================== */
+
+.about-image-placeholder {
+    height: 100%;
+    min-height: 400px;
+}
+
+/* ========================================
+   SERVIÇOS
+   ======================================== */
+
+.hover-card {
+    transition: all 0.3s ease;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.hover-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15) !important;
+}
+
+.service-icon {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, #ffeb3b 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+}
+
+.hover-card:hover .service-icon {
+    transform: rotate(360deg);
+}
+
+.service-icon i {
+    font-size: 48px;
+    color: white;
+}
+
+/* ========================================
+   DEPOIMENTOS
+   ======================================== */
+
+.testimonial-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.avatar-placeholder {
+    display: inline-block;
+}
+
+.avatar-placeholder i {
+    font-size: 80px;
+    color: var(--primary-color);
+}
+
+/* Avatar com imagem real */
+.avatar-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.avatar-image:hover {
+    transform: scale(1.1);
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    padding: 20px;
+}
+
+.carousel-indicators button {
+    background-color: var(--primary-color);
+}
+
+/* ========================================
+   CONTATO
+   ======================================== */
+
+.contact-info i {
+    min-width: 40px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25);
+}
+
+.social-links .btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.social-links .btn:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    transform: translateY(-5px);
+}
+
+.social-links .btn i {
+    font-size: 24px;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+footer {
+    border-top: 3px solid var(--primary-color);
+}
+
+/* ========================================
+   ANIMAÇÕES
+   ======================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+   ======================================== */
+
+/* Tablets */
+@media (max-width: 992px) {
+    .hero-section {
+        min-height: auto;
+        padding: 100px 0 60px;
+    }
+    
+    .display-3 {
+        font-size: 2.5rem;
+    }
+    
+    .display-5 {
+        font-size: 2rem;
+    }
+    
+    .hero-image-placeholder,
+    .about-image-placeholder {
+        height: 300px;
+    }
+    
+    .hero-image,
+    .about-image {
+        max-height: 350px;
+    }
+    
+    .hero-image-placeholder i,
+    .about-image-placeholder i {
+        font-size: 80px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .navbar-brand span {
+        font-size: 1.5rem !important;
+    }
+    
+    .display-3 {
+        font-size: 2rem;
+    }
+    
+    .h3 {
+        font-size: 1.5rem;
+    }
+    
+    .lead {
+        font-size: 1rem;
+    }
+    
+    .btn-lg {
+        padding: 0.75rem 2rem !important;
+    }
+    
+    .service-icon {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .service-icon i {
+        font-size: 36px;
+    }
+    
+    .testimonial-card {
+        padding: 2rem !important;
+    }
+    
+    .avatar-placeholder i {
+        font-size: 60px;
+    }
+    
+    .avatar-image {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .social-links .btn {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .social-links .btn i {
+        font-size: 20px;
+    }
+}
+
+/* Mobile pequeno */
+@media (max-width: 576px) {
+    .display-3 {
+        font-size: 1.75rem;
+    }
+    
+    .display-5 {
+        font-size: 1.5rem;
+    }
+    
+    .hero-section {
+        padding: 80px 0 40px;
+    }
+    
+    section {
+        padding: 3rem 0 !important;
+    }
+}
+
+/* ========================================
+   UTILITÁRIOS
+   ======================================== */
+
+.shadow-custom {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.bg-gradient {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+/* Scroll suave */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* Melhorias de acessibilidade */
+.btn:focus,
+.form-control:focus,
+.form-select:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Loading state para imagens */
+.hero-image-placeholder,
+.about-image-placeholder {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
